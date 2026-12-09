@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#581c87">
   <title>LA RECOCHA CHALLENGE • Edición Cali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -229,7 +233,7 @@
     }
 
     /* SCROLLBAR ESTILIZADO */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(253, 224, 71, 0.45); border-radius: 10px; }
 
@@ -245,7 +249,6 @@
         display: flex;
       }
 
-      /* Si el usuario decide continuar en vertical, habilita scroll limpio sin cortar nada */
       html:has(body.allow-portrait),
       body.allow-portrait {
         height: auto !important;
@@ -292,34 +295,34 @@
     /* ============================================================
        ADAPTACIÓN MÓVIL EN HORIZONTAL (VISTA COMPLETA SIN RECORTES)
        ============================================================ */
-    @media (orientation: landscape) and (max-height: 580px),
+    @media (orientation: landscape) and (max-height: 600px),
            (orientation: landscape) and (max-width: 1023px) {
       body {
-        padding-top: max(0.3rem, env(safe-area-inset-top)) !important;
-        padding-bottom: max(0.3rem, env(safe-area-inset-bottom)) !important;
-        padding-left: max(0.45rem, env(safe-area-inset-left)) !important;
-        padding-right: max(0.45rem, env(safe-area-inset-right)) !important;
+        padding-top: max(0.25rem, env(safe-area-inset-top)) !important;
+        padding-bottom: max(0.25rem, env(safe-area-inset-bottom)) !important;
+        padding-left: max(0.4rem, env(safe-area-inset-left)) !important;
+        padding-right: max(0.4rem, env(safe-area-inset-right)) !important;
       }
 
-      /* Encabezado en una sola fila compacta */
+      /* Encabezado ultracompacto en una sola fila */
       #mainHeader {
         flex-wrap: nowrap !important;
-        padding: 0.25rem 0.55rem !important;
-        margin-bottom: 0.35rem !important;
-        border-radius: 0.85rem !important;
-        gap: 0.4rem !important;
+        padding: 0.2rem 0.5rem !important;
+        margin-bottom: 0.28rem !important;
+        border-radius: 0.75rem !important;
+        gap: 0.35rem !important;
       }
 
       #headerLogoBox {
-        width: 1.9rem !important;
-        height: 1.9rem !important;
-        font-size: 1rem !important;
-        border-radius: 0.6rem !important;
+        width: 1.7rem !important;
+        height: 1.7rem !important;
+        font-size: 0.9rem !important;
+        border-radius: 0.5rem !important;
       }
 
       #headerTitle {
-        font-size: 0.82rem !important;
-        line-height: 1.05 !important;
+        font-size: 0.78rem !important;
+        line-height: 1 !important;
         white-space: nowrap;
       }
 
@@ -329,16 +332,16 @@
 
       #headerControls {
         flex-wrap: nowrap !important;
-        gap: 0.25rem !important;
+        gap: 0.22rem !important;
         overflow-x: auto;
         scrollbar-width: none;
       }
       #headerControls::-webkit-scrollbar { display: none; }
 
       #headerControls > button {
-        padding: 0.28rem 0.45rem !important;
-        font-size: 0.68rem !important;
-        border-radius: 0.6rem !important;
+        padding: 0.24rem 0.42rem !important;
+        font-size: 0.65rem !important;
+        border-radius: 0.55rem !important;
         flex-shrink: 0;
       }
 
@@ -347,252 +350,276 @@
       }
 
       #musicControlBox {
-        padding: 0.18rem 0.45rem !important;
-        gap: 0.35rem !important;
-        border-radius: 0.65rem !important;
+        padding: 0.14rem 0.4rem !important;
+        gap: 0.3rem !important;
+        border-radius: 0.55rem !important;
         flex-shrink: 0;
       }
 
       #musicTrackWrap {
-        min-width: 88px !important;
-        max-width: 128px !important;
+        min-width: 82px !important;
+        max-width: 120px !important;
       }
 
       #trackNameDisplay {
-        font-size: 0.6rem !important;
+        font-size: 0.56rem !important;
       }
 
       #currentTimeDisplay, #totalTimeDisplay {
-        font-size: 0.55rem !important;
+        font-size: 0.52rem !important;
       }
 
-      #eqVisualizer {
-        display: none !important;
-      }
-
-      #volumeBox {
-        display: none !important;
-      }
-
+      #eqVisualizer,
+      #volumeBox,
       #nextTrackLabel {
         display: none !important;
       }
 
-      /* Mantiene las 3 columnas completas lado a lado */
+      /* Las 3 columnas lado a lado aprovechando el 100% del alto */
       #gameMainGrid {
         display: grid !important;
         grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-        gap: 0.35rem !important;
+        gap: 0.32rem !important;
       }
 
       #colWheel {
         grid-column: span 5 / span 5 !important;
-        padding: 0.4rem 0.45rem !important;
-        border-radius: 1rem !important;
+        padding: 0.32rem 0.4rem !important;
+        border-radius: 0.9rem !important;
       }
 
       #colScore {
         grid-column: span 4 / span 4 !important;
-        gap: 0.35rem !important;
+        gap: 0.28rem !important;
       }
 
       #colRules {
         grid-column: span 3 / span 3 !important;
-        padding: 0.4rem 0.45rem !important;
-        border-radius: 1rem !important;
+        padding: 0.32rem 0.4rem !important;
+        border-radius: 0.9rem !important;
       }
 
-      /* Ajustes columna Ruleta */
+      /* Columna 1: Ruleta + Botón de girar siempre visible */
       #turnBanner {
-        padding: 0.22rem 0.45rem !important;
-        border-radius: 0.7rem !important;
-        margin-bottom: 0.15rem !important;
+        padding: 0.18rem 0.4rem !important;
+        border-radius: 0.6rem !important;
+        margin-bottom: 0.1rem !important;
       }
       #turnBannerLabel {
-        font-size: 0.52rem !important;
-        letter-spacing: 0.12em !important;
+        font-size: 0.48rem !important;
+        letter-spacing: 0.1em !important;
+        line-height: 1.1 !important;
       }
       #turnDisplay {
-        font-size: 0.8rem !important;
+        font-size: 0.76rem !important;
         line-height: 1.1 !important;
       }
 
+      #wheelContainer {
+        margin-top: 0.1rem !important;
+        margin-bottom: 0.1rem !important;
+      }
+
       .wheel-pointer {
-        border-left-width: 11px;
-        border-right-width: 11px;
-        border-top-width: 21px;
+        border-left-width: 9px;
+        border-right-width: 9px;
+        border-top-width: 17px;
       }
       .wheel-pointer::after {
-        top: -24px;
-        left: -5px;
-        width: 10px;
-        height: 10px;
+        top: -20px;
+        left: -4px;
+        width: 8px;
+        height: 8px;
       }
 
       #spinBtn {
-        padding: 0.42rem 0.5rem !important;
-        font-size: 0.72rem !important;
-        border-radius: 0.75rem !important;
-        margin-top: 0.15rem !important;
+        padding: 0.34rem 0.45rem !important;
+        font-size: 0.68rem !important;
+        border-radius: 0.65rem !important;
+        margin-top: 0.1rem !important;
+        line-height: 1.1 !important;
       }
 
-      /* Ajustes columna Marcador */
+      /* Columna 2: Reiniciar en 1 línea + Tabla en 1 línea */
       #resetGameBtn {
-        padding: 0.38rem 0.5rem !important;
-        font-size: 0.68rem !important;
-        border-radius: 0.75rem !important;
+        padding: 0.32rem 0.45rem !important;
+        font-size: 0.66rem !important;
+        border-radius: 0.65rem !important;
+        white-space: nowrap !important;
+        line-height: 1.1 !important;
+      }
+      .reset-extra-label {
+        display: none !important;
       }
 
       #scoreCard {
-        padding: 0.45rem 0.5rem !important;
-        border-radius: 1rem !important;
+        padding: 0.35rem 0.45rem !important;
+        border-radius: 0.9rem !important;
       }
 
       #scoreCardHeader {
-        margin-bottom: 0.3rem !important;
-        padding-bottom: 0.25rem !important;
+        margin-bottom: 0.25rem !important;
+        padding-bottom: 0.2rem !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
       }
 
       #scoreCardHeader h2 {
-        font-size: 0.72rem !important;
+        font-size: 0.68rem !important;
+        white-space: nowrap !important;
+      }
+
+      .score-title-long {
+        display: none !important;
       }
 
       #scoreCardHeader span,
       #scoreCardHeader strong {
-        font-size: 0.65rem !important;
+        font-size: 0.6rem !important;
+        white-space: nowrap !important;
       }
 
       #addPlayerForm {
-        gap: 0.3rem !important;
-        margin-bottom: 0.35rem !important;
+        gap: 0.25rem !important;
+        margin-bottom: 0.25rem !important;
       }
 
       #playerNameInput {
-        padding: 0.3rem 0.5rem !important;
-        font-size: 0.7rem !important;
-        border-radius: 0.65rem !important;
+        padding: 0.24rem 0.45rem !important;
+        font-size: 0.66rem !important;
+        border-radius: 0.55rem !important;
         min-width: 0;
       }
 
       #addPlayerForm button {
-        padding: 0.3rem 0.55rem !important;
-        font-size: 0.68rem !important;
-        border-radius: 0.65rem !important;
+        padding: 0.24rem 0.5rem !important;
+        font-size: 0.64rem !important;
+        border-radius: 0.55rem !important;
         white-space: nowrap;
       }
 
       #playersList {
-        gap: 0.3rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.24rem !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
         -webkit-overflow-scrolling: touch;
       }
       #playersList > div {
-        padding: 0.32rem 0.45rem !important;
-        border-radius: 0.7rem !important;
+        padding: 0.26rem 0.4rem !important;
+        border-radius: 0.6rem !important;
         margin-top: 0 !important;
+        flex-shrink: 0 !important;
       }
       #playersList .player-emoji {
-        font-size: 0.85rem !important;
-        padding: 0.18rem !important;
+        font-size: 0.78rem !important;
+        padding: 0.14rem !important;
       }
       #playersList .player-name {
-        font-size: 0.72rem !important;
-        max-width: 78px !important;
+        font-size: 0.68rem !important;
+        max-width: 72px !important;
+        line-height: 1.1 !important;
       }
       #playersList .player-badge {
-        font-size: 0.5rem !important;
-        padding: 0.05rem 0.3rem !important;
+        font-size: 0.46rem !important;
+        padding: 0.04rem 0.28rem !important;
+        line-height: 1.1 !important;
       }
       #playersList .player-score {
-        font-size: 0.65rem !important;
-        padding: 0.15rem 0.4rem !important;
+        font-size: 0.6rem !important;
+        padding: 0.12rem 0.35rem !important;
       }
 
-      /* Ajustes columna Reglas (scroll táctil interno si la altura es muy baja) */
+      /* Columna 3: Reglas desde arriba sin recortar la primera tarjeta */
       #rulesHeader {
-        margin-bottom: 0.25rem !important;
-        padding-bottom: 0.2rem !important;
+        margin-bottom: 0.2rem !important;
+        padding-bottom: 0.18rem !important;
+        flex-wrap: nowrap !important;
       }
       #rulesHeader h2 {
-        font-size: 0.7rem !important;
+        font-size: 0.66rem !important;
+        white-space: nowrap !important;
       }
       #rulesBody {
+        justify-content: flex-start !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
-        gap: 0.25rem !important;
+        gap: 0.22rem !important;
         padding-right: 2px;
       }
       #rulesBody > div {
-        padding: 0.32rem 0.4rem !important;
-        font-size: 0.62rem !important;
-        line-height: 1.2 !important;
-        border-radius: 0.6rem !important;
+        padding: 0.28rem 0.38rem !important;
+        font-size: 0.58rem !important;
+        line-height: 1.18 !important;
+        border-radius: 0.55rem !important;
         flex: none !important;
       }
 
       /* Modales y pantalla de carga compactos en horizontal */
       #splashInner {
-        gap: 0.45rem !important;
-        padding: 0.6rem 1rem !important;
+        gap: 0.4rem !important;
+        padding: 0.5rem 1rem !important;
       }
       #splashVinylWrap {
-        transform: scale(0.72);
-        margin: -0.6rem 0;
+        transform: scale(0.68);
+        margin: -0.7rem 0;
       }
       #splashTitle {
-        font-size: 1.35rem !important;
+        font-size: 1.25rem !important;
       }
 
       #challengeCard {
         min-height: auto !important;
-        padding: 0.75rem 1rem !important;
-        border-radius: 1.15rem !important;
+        padding: 0.65rem 0.9rem !important;
+        border-radius: 1rem !important;
       }
       #challengeCategoryLabel {
-        font-size: 0.68rem !important;
-        margin-bottom: 0.2rem !important;
-      }
-      #challengePlayerPill {
-        padding: 0.2rem 0.6rem !important;
-        margin-bottom: 0.3rem !important;
-        font-size: 0.72rem !important;
-      }
-      #challengeTitle {
-        font-size: 1.15rem !important;
-        margin-bottom: 0.3rem !important;
-      }
-      #challengeDesc {
-        font-size: 0.82rem !important;
-        line-height: 1.3 !important;
-        padding: 0.55rem 0.7rem !important;
-        margin-bottom: 0.5rem !important;
-      }
-      #timerBox {
-        padding: 0.35rem 0.5rem !important;
-        margin-bottom: 0.4rem !important;
-      }
-      #timerNum {
-        font-size: 1.35rem !important;
+        font-size: 0.64rem !important;
         margin-bottom: 0.15rem !important;
       }
+      #challengePlayerPill {
+        padding: 0.15rem 0.55rem !important;
+        margin-bottom: 0.25rem !important;
+        font-size: 0.68rem !important;
+      }
+      #challengeTitle {
+        font-size: 1.05rem !important;
+        margin-bottom: 0.25rem !important;
+      }
+      #challengeDesc {
+        font-size: 0.78rem !important;
+        line-height: 1.25 !important;
+        padding: 0.45rem 0.6rem !important;
+        margin-bottom: 0.4rem !important;
+      }
+      #timerBox {
+        padding: 0.3rem 0.45rem !important;
+        margin-bottom: 0.35rem !important;
+      }
+      #timerNum {
+        font-size: 1.25rem !important;
+        margin-bottom: 0.1rem !important;
+      }
       .steal-card {
-        padding: 0.65rem 0.85rem !important;
-        gap: 0.45rem !important;
+        padding: 0.55rem 0.75rem !important;
+        gap: 0.35rem !important;
       }
       .steal-card .steal-badge {
-        font-size: 0.7rem !important;
-        padding: 0.25rem 0.65rem !important;
+        font-size: 0.66rem !important;
+        padding: 0.2rem 0.55rem !important;
       }
       .steal-card .steal-main-text {
-        font-size: 0.95rem !important;
+        font-size: 0.88rem !important;
       }
       .steal-card .steal-pts {
-        font-size: 0.75rem !important;
-        padding-top: 0.35rem !important;
+        font-size: 0.7rem !important;
+        padding-top: 0.3rem !important;
       }
       .steal-card .steal-btn {
-        padding: 0.5rem 0.75rem !important;
-        font-size: 0.8rem !important;
-        margin-top: 0.35rem !important;
+        padding: 0.42rem 0.65rem !important;
+        font-size: 0.75rem !important;
+        margin-top: 0.25rem !important;
       }
     }
   </style>
@@ -601,6 +628,12 @@
 
   <!-- REPRODUCTOR LOCAL PRINCIPAL (INICIA EN LA PANTALLA DE CARGA) -->
   <audio id="bgMusicPlayer" src="sound/musica.mp3" autoplay playsinline preload="auto"></audio>
+
+  <!-- PÍLDORA FLOTANTE PARA ACTIVAR PANTALLA COMPLETA AL TOCAR EN HORIZONTAL -->
+  <button id="fullscreenPromptPill" type="button" class="hidden fixed bottom-2.5 left-1/2 -translate-x-1/2 z-[95] px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-rose-950 font-black text-xs shadow-2xl border-2 border-rose-700 flex items-center gap-2 animate-bounce">
+    <i class="fa-solid fa-expand"></i>
+    <span>Toca la pantalla para ampliar al 100%</span>
+  </button>
 
   <!-- AVISO PARA GIRAR EL CELULAR EN MODO VERTICAL -->
   <div id="rotateOverlay" class="fixed inset-0 z-[120] bg-gradient-to-br from-rose-900 via-fuchsia-950 to-amber-900 flex-col items-center justify-center p-6 text-center backdrop-blur-xl">
@@ -722,7 +755,7 @@
 
     <div id="headerControls" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <!-- BOTÓN PANTALLA COMPLETA -->
-      <button id="toggleFullscreenBtn" title="Pantalla completa" class="px-2.5 py-1.5 bg-rose-800/80 hover:bg-rose-700 text-amber-100 rounded-xl text-xs font-bold border border-amber-300/40 flex items-center gap-1.5 transition shadow-md">
+      <button id="toggleFullscreenBtn" title="Pantalla completa" class="px-2.5 py-1.5 bg-amber-500/30 hover:bg-amber-500/50 text-yellow-200 rounded-xl text-xs font-bold border border-amber-300/60 flex items-center gap-1.5 transition shadow-md">
         <i id="fullscreenIcon" class="fa-solid fa-expand text-yellow-200"></i>
       </button>
 
@@ -805,19 +838,17 @@
     
     <!-- COLUMNA 1: RULETA DISCO DE FERIA -->
     <section id="colWheel" class="lg:col-span-5 flex flex-col justify-between items-center glass-card p-3 sm:p-4 rounded-3xl h-full min-h-0 overflow-hidden">
-      <div class="w-full flex flex-col items-center flex-1 min-h-0 justify-between">
-        <div id="turnBanner" class="w-full bg-gradient-to-r from-rose-700 via-amber-600 to-rose-700 p-2 sm:p-2.5 rounded-2xl border border-amber-300/70 text-center shadow-lg shrink-0 mb-1">
-          <span id="turnBannerLabel" class="text-[11px] uppercase tracking-[0.2em] text-yellow-200 font-extrabold block">🎤 EN LA PISTA AHORA</span>
-          <div class="text-lg sm:text-xl font-black text-white flex items-center justify-center gap-2" id="turnDisplay">
-            <span id="turnEmoji">💃</span>
-            <span id="turnName" class="text-amber-300">Sofía</span>
-          </div>
+      <div id="turnBanner" class="w-full bg-gradient-to-r from-rose-700 via-amber-600 to-rose-700 p-2 sm:p-2.5 rounded-2xl border border-amber-300/70 text-center shadow-lg shrink-0 mb-1">
+        <span id="turnBannerLabel" class="text-[11px] uppercase tracking-[0.2em] text-yellow-200 font-extrabold block">🎤 EN LA PISTA AHORA</span>
+        <div class="text-lg sm:text-xl font-black text-white flex items-center justify-center gap-2" id="turnDisplay">
+          <span id="turnEmoji">💃</span>
+          <span id="turnName" class="text-amber-300">Sofía</span>
         </div>
-        
-        <div id="wheelContainer" class="relative flex items-center justify-center w-full flex-1 min-h-0 my-1 overflow-hidden">
-          <div class="absolute top-0 z-20 wheel-pointer"></div>
-          <canvas id="wheelCanvas" class="object-contain"></canvas>
-        </div>
+      </div>
+      
+      <div id="wheelContainer" class="relative flex items-center justify-center w-full flex-1 min-h-0 my-1 overflow-hidden">
+        <div class="absolute top-0 z-20 wheel-pointer"></div>
+        <canvas id="wheelCanvas" class="block max-w-full max-h-full"></canvas>
       </div>
 
       <button id="spinBtn" class="w-full py-3 sm:py-3.5 rounded-2xl font-black text-sm sm:text-base tracking-wider shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 via-amber-500 to-teal-500 hover:brightness-110 text-white shadow-amber-500/30 border border-yellow-200/50 shrink-0 mt-1">
@@ -828,15 +859,15 @@
 
     <!-- COLUMNA 2: MARCADOR -->
     <section id="colScore" class="lg:col-span-4 flex flex-col gap-3 h-full min-h-0">
-      <button id="resetGameBtn" class="w-full py-3.5 px-4 bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-black rounded-2xl text-sm sm:text-base tracking-wider shadow-xl border border-amber-200/40 flex items-center justify-center gap-2.5 transition transform active:scale-95 shrink-0">
-        <i class="fa-solid fa-rotate-left text-lg"></i> 🔄 REINICIAR RUMBA (BORRAR TODO)
+      <button id="resetGameBtn" class="w-full py-3.5 px-4 bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-black rounded-2xl text-sm sm:text-base tracking-wider shadow-xl border border-amber-200/40 flex items-center justify-center gap-2 transition transform active:scale-95 shrink-0">
+        <i class="fa-solid fa-rotate-left"></i> <span>🔄 REINICIAR RUMBA<span class="reset-extra-label"> (BORRAR TODO)</span></span>
       </button>
 
       <div id="scoreCard" class="flex-1 flex flex-col glass-card p-4 sm:p-5 rounded-3xl min-h-0 justify-between">
         <div class="shrink-0">
           <div id="scoreCardHeader" class="flex justify-between items-center mb-3 pb-2 border-b border-amber-300/30">
-            <h2 class="text-sm sm:text-base md:text-lg font-black flex items-center gap-2">
-              <i class="fa-solid fa-trophy text-amber-300 text-lg"></i> Tabla de Posiciones <span class="text-xs sm:text-sm text-rose-300 font-bold">(Máx 6)</span>
+            <h2 class="text-sm sm:text-base md:text-lg font-black flex items-center gap-1.5">
+              <i class="fa-solid fa-trophy text-amber-300"></i> <span><span class="score-title-long">Tabla de </span>Posiciones <span class="text-xs sm:text-sm text-rose-300 font-bold">(Máx 6)</span></span>
             </h2>
             <span class="text-xs sm:text-sm opacity-95 font-semibold shrink-0">Cartas: <strong id="deckCount" class="text-teal-300 text-sm sm:text-base font-black">0</strong></span>
           </div>
@@ -853,7 +884,7 @@
     <!-- COLUMNA 3: REGLAS DE LA RECOCHA -->
     <section id="colRules" class="lg:col-span-3 flex flex-col justify-between glass-card p-3.5 sm:p-4 rounded-3xl h-full min-h-0 overflow-hidden">
       <div id="rulesHeader" class="flex justify-between items-center mb-2 pb-1.5 border-b border-amber-300/30 shrink-0">
-        <h2 class="text-xs sm:text-sm font-black flex items-center gap-2 text-amber-300">
+        <h2 class="text-xs sm:text-sm font-black flex items-center gap-1.5 text-amber-300">
           <i class="fa-solid fa-music text-rose-300"></i> Reglas de la Recocha
         </h2>
         <span class="text-xs">🌴</span>
@@ -1609,10 +1640,14 @@
       const container = document.getElementById('wheelContainer');
       if (!container) return;
 
+      // Colapsamos temporalmente el canvas para medir el espacio libre exacto sin empujar el botón
+      canvas.style.width = '0px';
+      canvas.style.height = '0px';
+
       const rect = container.getBoundingClientRect();
       if (rect.width < 20 || rect.height < 20) return;
 
-      const displaySize = Math.max(110, Math.floor(Math.min(rect.width * 0.96, rect.height * 0.96)));
+      const displaySize = Math.max(90, Math.floor(Math.min(rect.width * 0.96, rect.height * 0.96)));
       const dpr = window.devicePixelRatio || 1;
 
       canvas.width = displaySize * dpr;
@@ -1629,7 +1664,7 @@
 
     function drawWheelContent(size) {
       const centerX = size / 2, centerY = size / 2;
-      const outerRingMargin = Math.max(4, size * 0.015);
+      const outerRingMargin = Math.max(3, size * 0.015);
       const radius = (size / 2) - outerRingMargin - Math.max(3, size * 0.015);
       const numSectors = CATEGORIES.length;
       const arc = (2 * Math.PI) / numSectors;
@@ -1661,7 +1696,7 @@
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
         const scaleFactor = cat.name.length > 12 ? 0.041 : 0.048;
-        const fontSize = Math.max(8, Math.round(size * scaleFactor));
+        const fontSize = Math.max(7, Math.round(size * scaleFactor));
         ctx.font = `900 ${fontSize}px Poppins, sans-serif`;
         ctx.shadowColor = 'rgba(60, 5, 30, 0.75)';
         ctx.shadowBlur = 4;
@@ -1689,7 +1724,7 @@
         ctx.fill();
       }
 
-      const centerRadius = Math.max(18, size * 0.135);
+      const centerRadius = Math.max(16, size * 0.135);
       ctx.beginPath();
       ctx.arc(centerX, centerY, centerRadius, 0, 2 * Math.PI);
       ctx.fillStyle = '#4c0519';
@@ -1716,7 +1751,7 @@
       ctx.fillText('45 RPM', centerX, centerY + hubFontSize * 0.78);
 
       ctx.beginPath();
-      ctx.arc(centerX, centerY, Math.max(2.5, size * 0.015), 0, 2 * Math.PI);
+      ctx.arc(centerX, centerY, Math.max(2, size * 0.015), 0, 2 * Math.PI);
       ctx.fillStyle = '#3b0724';
       ctx.fill();
       ctx.strokeStyle = '#fde047';
@@ -2138,6 +2173,44 @@
       resizeAndDrawWheel();
     }
 
+    // ========================================================
+    // GESTIÓN DE PANTALLA COMPLETA AL ROTAR EL CELULAR
+    // ========================================================
+    let userExitedFullscreenManually = false;
+
+    function isMobileLandscape() {
+      return window.innerWidth > window.innerHeight && window.innerHeight <= 600;
+    }
+
+    function isInFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function enterFullscreenAndLock() {
+      const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      if (!req || isInFullscreen()) return;
+
+      Promise.resolve(req.call(document.documentElement)).then(() => {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+        updateFullscreenPrompt();
+        setTimeout(resizeAndDrawWheel, 150);
+      }).catch(() => {});
+    }
+
+    function updateFullscreenPrompt() {
+      const pill = document.getElementById('fullscreenPromptPill');
+      const supportsFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+      if (!pill) return;
+
+      if (supportsFs && isMobileLandscape() && !isInFullscreen() && !userExitedFullscreenManually) {
+        pill.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+      }
+    }
+
     function runSplashScreen() {
       const splashScreen = document.getElementById('splashScreen');
       const splashBar = document.getElementById('splashBar');
@@ -2172,6 +2245,7 @@
               setTimeout(() => {
                 splashScreen.remove();
                 resizeAndDrawWheel();
+                updateFullscreenPrompt();
               }, 400);
             }
           }, 250);
@@ -2188,7 +2262,6 @@
       const progressSlider = document.getElementById('musicProgressSlider');
       const currentEl = document.getElementById('currentTimeDisplay');
 
-      // Botón opcional para continuar en vertical
       const continuePortraitBtn = document.getElementById('continuePortraitBtn');
       if (continuePortraitBtn) {
         continuePortraitBtn.addEventListener('click', () => {
@@ -2197,30 +2270,43 @@
         });
       }
 
-      // Botón de pantalla completa (se oculta si el navegador no lo soporta)
       const fullscreenBtn = document.getElementById('toggleFullscreenBtn');
       const fullscreenIcon = document.getElementById('fullscreenIcon');
+      const fullscreenPromptPill = document.getElementById('fullscreenPromptPill');
       const supportsFullscreen = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+
+      if (fullscreenPromptPill) {
+        fullscreenPromptPill.addEventListener('click', () => {
+          userExitedFullscreenManually = false;
+          enterFullscreenAndLock();
+        });
+      }
 
       if (fullscreenBtn) {
         if (!supportsFullscreen) {
           fullscreenBtn.classList.add('hidden');
         } else {
           const updateFsIcon = () => {
-            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            const isFs = isInFullscreen();
             if (fullscreenIcon) {
               fullscreenIcon.className = isFs ? 'fa-solid fa-compress text-yellow-200' : 'fa-solid fa-expand text-yellow-200';
             }
+            if (!isFs && isMobileLandscape()) {
+              userExitedFullscreenManually = true;
+            }
+            updateFullscreenPrompt();
             setTimeout(resizeAndDrawWheel, 150);
+            setTimeout(resizeAndDrawWheel, 400);
           };
 
-          fullscreenBtn.addEventListener('click', () => {
+          fullscreenBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             soundManager.playClick();
-            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-            if (!isFs) {
-              const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
-              if (req) Promise.resolve(req.call(document.documentElement)).catch(() => {});
+            if (!isInFullscreen()) {
+              userExitedFullscreenManually = false;
+              enterFullscreenAndLock();
             } else {
+              userExitedFullscreenManually = true;
               const exit = document.exitFullscreen || document.webkitExitFullscreen;
               if (exit) Promise.resolve(exit.call(document)).catch(() => {});
             }
@@ -2230,6 +2316,16 @@
           document.addEventListener('webkitfullscreenchange', updateFsIcon);
         }
       }
+
+      // Al tocar cualquier lugar en modo horizontal móvil, entra automáticamente en pantalla completa
+      const autoExpandOnLandscapeTouch = (e) => {
+        if (e.target && e.target.closest('#toggleFullscreenBtn')) return;
+        if (isMobileLandscape() && !isInFullscreen() && !userExitedFullscreenManually) {
+          enterFullscreenAndLock();
+        }
+      };
+      document.addEventListener('pointerdown', autoExpandOnLandscapeTouch, { capture: true, passive: true });
+      document.addEventListener('touchend', autoExpandOnLandscapeTouch, { capture: true, passive: true });
 
       bgAudio.addEventListener('loadeddata', () => {
         forceStartSplashMusic();
@@ -2434,13 +2530,15 @@
         icon.className = soundManager.sfxMuted ? 'fa-solid fa-volume-xmark text-rose-300' : 'fa-solid fa-volume-high text-teal-300';
       });
 
-      // Redibujo automático de la ruleta al rotar el celular o cambiar tamaño
       const handleViewportChange = () => {
         if (window.innerWidth > window.innerHeight) {
           document.body.classList.remove('allow-portrait');
+        } else {
+          userExitedFullscreenManually = false;
         }
+        updateFullscreenPrompt();
         resizeAndDrawWheel();
-        setTimeout(resizeAndDrawWheel, 200);
+        setTimeout(resizeAndDrawWheel, 180);
         setTimeout(resizeAndDrawWheel, 450);
       };
 
@@ -2458,10 +2556,12 @@
         document.fonts.ready.then(() => {
           resizeAndDrawWheel();
           renderPlayers();
+          updateFullscreenPrompt();
         });
       } else {
         resizeAndDrawWheel();
         renderPlayers();
+        updateFullscreenPrompt();
       }
     });
   </script>
