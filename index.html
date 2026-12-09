@@ -556,17 +556,38 @@
         flex: none !important;
       }
 
-      /* Modales y pantalla de carga compactos en horizontal */
+      /* Pantalla previa de inicio y pantalla completa compacta en horizontal */
       #splashInner {
-        gap: 0.4rem !important;
-        padding: 0.5rem 1rem !important;
+        gap: 0.35rem !important;
+        padding: 0.4rem 0.85rem !important;
       }
       #splashVinylWrap {
-        transform: scale(0.68);
-        margin: -0.7rem 0;
+        transform: scale(0.58);
+        margin: -1.15rem 0;
+      }
+      #splashEditionTag {
+        font-size: 0.56rem !important;
+        margin-bottom: 0 !important;
       }
       #splashTitle {
-        font-size: 1.25rem !important;
+        font-size: 1.2rem !important;
+        line-height: 1.1 !important;
+      }
+      #splashSubtitle {
+        font-size: 0.64rem !important;
+        margin-top: 0.1rem !important;
+      }
+      #startExpandedBtn {
+        padding: 0.58rem 1.1rem !important;
+        font-size: 0.85rem !important;
+      }
+      #splashCredits {
+        margin-top: 0.15rem !important;
+        padding-top: 0.25rem !important;
+      }
+      #splashCredits p {
+        font-size: 0.56rem !important;
+        line-height: 1.2 !important;
       }
 
       #challengeCard {
@@ -626,14 +647,8 @@
 </head>
 <body class="flex flex-col h-screen w-screen p-2.5 sm:p-3.5 box-border overflow-hidden relative">
 
-  <!-- REPRODUCTOR LOCAL PRINCIPAL (INICIA EN LA PANTALLA DE CARGA) -->
+  <!-- REPRODUCTOR LOCAL PRINCIPAL -->
   <audio id="bgMusicPlayer" src="sound/musica.mp3" autoplay playsinline preload="auto"></audio>
-
-  <!-- PÍLDORA FLOTANTE PARA ACTIVAR PANTALLA COMPLETA AL TOCAR EN HORIZONTAL -->
-  <button id="fullscreenPromptPill" type="button" class="hidden fixed bottom-2.5 left-1/2 -translate-x-1/2 z-[95] px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-rose-950 font-black text-xs shadow-2xl border-2 border-rose-700 flex items-center gap-2 animate-bounce">
-    <i class="fa-solid fa-expand"></i>
-    <span>Toca la pantalla para ampliar al 100%</span>
-  </button>
 
   <!-- AVISO PARA GIRAR EL CELULAR EN MODO VERTICAL -->
   <div id="rotateOverlay" class="fixed inset-0 z-[120] bg-gradient-to-br from-rose-900 via-fuchsia-950 to-amber-900 flex-col items-center justify-center p-6 text-center backdrop-blur-xl">
@@ -688,9 +703,9 @@
     <span class="music-float absolute top-16 right-16 text-3xl text-amber-300" style="animation-delay: 1s;">🥁</span>
   </div>
 
-  <!-- PANTALLA DE CARGA -->
+  <!-- PANTALLA PREVIA DE INICIO Y AMPLIACIÓN DE PANTALLA (SOLA, ANTES DE ENTRAR AL JUEGO) -->
   <div id="splashScreen" class="fixed inset-0 z-[100] bg-gradient-to-br from-rose-700 via-fuchsia-900 to-amber-800 flex flex-col items-center justify-center transition-opacity duration-500 overflow-y-auto p-3">
-    <div id="splashInner" class="flex flex-col items-center gap-4 text-center p-6 max-w-xl my-auto">
+    <div id="splashInner" class="flex flex-col items-center gap-4 text-center p-6 max-w-xl w-full my-auto">
       <div id="splashVinylWrap" class="relative flex items-center justify-center">
         <div class="w-28 h-28 rounded-full bg-rose-950 border-4 border-amber-300 flex items-center justify-center shadow-2xl shadow-amber-400/40 animate-vinyl">
           <div class="w-20 h-20 rounded-full border border-amber-200/30 flex items-center justify-center">
@@ -704,20 +719,33 @@
       </div>
 
       <div>
-        <span class="text-[11px] font-extrabold tracking-[0.25em] text-amber-300 uppercase block mb-1">🌴 Edición Sucursal del Cielo 🌴</span>
+        <span id="splashEditionTag" class="text-[11px] font-extrabold tracking-[0.25em] text-amber-300 uppercase block mb-1">🌴 Edición Sucursal del Cielo 🌴</span>
         <h1 id="splashTitle" class="text-3xl sm:text-4xl font-black party-title bg-gradient-to-r from-yellow-200 via-rose-200 to-teal-200 bg-clip-text text-transparent tracking-wide">
           LA RECOCHA CHALLENGE
         </h1>
-        <p class="text-xs text-amber-100 font-semibold tracking-wider mt-1">¡Salsa, reggaetón, vallenato, merengue y pura recocha!</p>
+        <p id="splashSubtitle" class="text-xs text-amber-100 font-semibold tracking-wider mt-1">¡Salsa, reggaetón, vallenato, merengue y pura recocha!</p>
       </div>
 
-      <div class="w-64 h-3.5 bg-rose-950/80 rounded-full overflow-hidden border border-amber-300/60 p-0.5 shadow-inner">
-        <div id="splashBar" class="h-full bg-gradient-to-r from-rose-400 via-amber-300 to-teal-300 rounded-full w-0 transition-all duration-200"></div>
+      <!-- BARRA DE CARGA INICIAL -->
+      <div id="splashLoadingWrap" class="flex flex-col items-center gap-2 w-full">
+        <div class="w-64 h-3.5 bg-rose-950/80 rounded-full overflow-hidden border border-amber-300/60 p-0.5 shadow-inner">
+          <div id="splashBar" class="h-full bg-gradient-to-r from-rose-400 via-amber-300 to-teal-300 rounded-full w-0 transition-all duration-200"></div>
+        </div>
+        <p id="splashText" class="text-xs font-bold text-yellow-200 animate-pulse">Preparando la pista de baile...</p>
       </div>
 
-      <p id="splashText" class="text-xs font-bold text-yellow-200 animate-pulse">Preparando la pista de baile...</p>
+      <!-- BOTÓN SOLO PARA AMPLIAR PANTALLA ANTES DE EMPEZAR EL JUEGO -->
+      <div id="splashStartActions" class="hidden flex-col items-center gap-2.5 w-full max-w-md mt-1">
+        <button id="startExpandedBtn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-110 text-rose-950 font-black text-base sm:text-lg tracking-wide shadow-2xl border-2 border-white/85 flex items-center justify-center gap-3 transition transform active:scale-95">
+          <i class="fa-solid fa-expand text-xl"></i>
+          <span>AMPLIAR PANTALLA Y EMPEZAR</span>
+        </button>
+        <button id="startNormalBtn" type="button" class="text-xs font-bold text-amber-200/80 hover:text-yellow-200 underline underline-offset-4 transition">
+          Entrar sin ampliar pantalla
+        </button>
+      </div>
 
-      <div class="mt-2 pt-3 border-t border-amber-300/30 text-center space-y-1">
+      <div id="splashCredits" class="mt-2 pt-3 border-t border-amber-300/30 text-center space-y-1">
         <p class="text-[10px] sm:text-xs font-bold text-amber-100 tracking-wide">
           Creado por: FRANKLIN DIAZ GARCIA - CARLOS ANDRES RODRIGUEZ - MANUEL HERNANDEZ
         </p>
@@ -2174,47 +2202,61 @@
     }
 
     // ========================================================
-    // GESTIÓN DE PANTALLA COMPLETA AL ROTAR EL CELULAR
+    // GESTIÓN DE PANTALLA COMPLETA AL INICIAR EL JUEGO
     // ========================================================
-    let userExitedFullscreenManually = false;
-
-    function isMobileLandscape() {
-      return window.innerWidth > window.innerHeight && window.innerHeight <= 600;
-    }
-
     function isInFullscreen() {
       return !!(document.fullscreenElement || document.webkitFullscreenElement);
     }
 
-    function enterFullscreenAndLock() {
-      const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
-      if (!req || isInFullscreen()) return;
+    let hasEnteredGame = false;
 
-      Promise.resolve(req.call(document.documentElement)).then(() => {
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock('landscape').catch(() => {});
+    function enterGameFromSplash(requestFs) {
+      if (hasEnteredGame) return;
+      hasEnteredGame = true;
+
+      soundManager.init();
+      soundManager.playSuccess();
+      forceStartSplashMusic();
+
+      const revealGame = () => {
+        const splashScreen = document.getElementById('splashScreen');
+        if (splashScreen) {
+          splashScreen.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            splashScreen.remove();
+            resizeAndDrawWheel();
+          }, 400);
         }
-        updateFullscreenPrompt();
-        setTimeout(resizeAndDrawWheel, 150);
-      }).catch(() => {});
-    }
+        resizeAndDrawWheel();
+        setTimeout(resizeAndDrawWheel, 160);
+        setTimeout(resizeAndDrawWheel, 450);
+      };
 
-    function updateFullscreenPrompt() {
-      const pill = document.getElementById('fullscreenPromptPill');
-      const supportsFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-      if (!pill) return;
-
-      if (supportsFs && isMobileLandscape() && !isInFullscreen() && !userExitedFullscreenManually) {
-        pill.classList.remove('hidden');
-      } else {
-        pill.classList.add('hidden');
+      if (requestFs) {
+        const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (req && !isInFullscreen()) {
+          Promise.resolve(req.call(document.documentElement))
+            .then(() => {
+              if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
+              }
+            })
+            .catch(() => {})
+            .finally(() => {
+              revealGame();
+            });
+          return;
+        }
       }
+
+      revealGame();
     }
 
     function runSplashScreen() {
-      const splashScreen = document.getElementById('splashScreen');
       const splashBar = document.getElementById('splashBar');
       const splashText = document.getElementById('splashText');
+      const splashLoadingWrap = document.getElementById('splashLoadingWrap');
+      const splashStartActions = document.getElementById('splashStartActions');
 
       forceStartSplashMusic();
 
@@ -2240,17 +2282,14 @@
         if (progress >= 100) {
           clearInterval(interval);
           setTimeout(() => {
-            if (splashScreen) {
-              splashScreen.classList.add('opacity-0', 'pointer-events-none');
-              setTimeout(() => {
-                splashScreen.remove();
-                resizeAndDrawWheel();
-                updateFullscreenPrompt();
-              }, 400);
+            if (splashLoadingWrap) splashLoadingWrap.classList.add('hidden');
+            if (splashStartActions) {
+              splashStartActions.classList.remove('hidden');
+              splashStartActions.classList.add('flex');
             }
-          }, 250);
+          }, 220);
         }
-      }, 100);
+      }, 85);
     }
 
     forceStartSplashMusic();
@@ -2262,6 +2301,16 @@
       const progressSlider = document.getElementById('musicProgressSlider');
       const currentEl = document.getElementById('currentTimeDisplay');
 
+      const startExpandedBtn = document.getElementById('startExpandedBtn');
+      const startNormalBtn = document.getElementById('startNormalBtn');
+
+      if (startExpandedBtn) {
+        startExpandedBtn.addEventListener('click', () => enterGameFromSplash(true));
+      }
+      if (startNormalBtn) {
+        startNormalBtn.addEventListener('click', () => enterGameFromSplash(false));
+      }
+
       const continuePortraitBtn = document.getElementById('continuePortraitBtn');
       if (continuePortraitBtn) {
         continuePortraitBtn.addEventListener('click', () => {
@@ -2272,15 +2321,7 @@
 
       const fullscreenBtn = document.getElementById('toggleFullscreenBtn');
       const fullscreenIcon = document.getElementById('fullscreenIcon');
-      const fullscreenPromptPill = document.getElementById('fullscreenPromptPill');
       const supportsFullscreen = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-
-      if (fullscreenPromptPill) {
-        fullscreenPromptPill.addEventListener('click', () => {
-          userExitedFullscreenManually = false;
-          enterFullscreenAndLock();
-        });
-      }
 
       if (fullscreenBtn) {
         if (!supportsFullscreen) {
@@ -2291,10 +2332,6 @@
             if (fullscreenIcon) {
               fullscreenIcon.className = isFs ? 'fa-solid fa-compress text-yellow-200' : 'fa-solid fa-expand text-yellow-200';
             }
-            if (!isFs && isMobileLandscape()) {
-              userExitedFullscreenManually = true;
-            }
-            updateFullscreenPrompt();
             setTimeout(resizeAndDrawWheel, 150);
             setTimeout(resizeAndDrawWheel, 400);
           };
@@ -2303,10 +2340,15 @@
             e.stopPropagation();
             soundManager.playClick();
             if (!isInFullscreen()) {
-              userExitedFullscreenManually = false;
-              enterFullscreenAndLock();
+              const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+              if (req) {
+                Promise.resolve(req.call(document.documentElement)).then(() => {
+                  if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                  }
+                }).catch(() => {});
+              }
             } else {
-              userExitedFullscreenManually = true;
               const exit = document.exitFullscreen || document.webkitExitFullscreen;
               if (exit) Promise.resolve(exit.call(document)).catch(() => {});
             }
@@ -2316,16 +2358,6 @@
           document.addEventListener('webkitfullscreenchange', updateFsIcon);
         }
       }
-
-      // Al tocar cualquier lugar en modo horizontal móvil, entra automáticamente en pantalla completa
-      const autoExpandOnLandscapeTouch = (e) => {
-        if (e.target && e.target.closest('#toggleFullscreenBtn')) return;
-        if (isMobileLandscape() && !isInFullscreen() && !userExitedFullscreenManually) {
-          enterFullscreenAndLock();
-        }
-      };
-      document.addEventListener('pointerdown', autoExpandOnLandscapeTouch, { capture: true, passive: true });
-      document.addEventListener('touchend', autoExpandOnLandscapeTouch, { capture: true, passive: true });
 
       bgAudio.addEventListener('loadeddata', () => {
         forceStartSplashMusic();
@@ -2533,10 +2565,7 @@
       const handleViewportChange = () => {
         if (window.innerWidth > window.innerHeight) {
           document.body.classList.remove('allow-portrait');
-        } else {
-          userExitedFullscreenManually = false;
         }
-        updateFullscreenPrompt();
         resizeAndDrawWheel();
         setTimeout(resizeAndDrawWheel, 180);
         setTimeout(resizeAndDrawWheel, 450);
@@ -2556,12 +2585,10 @@
         document.fonts.ready.then(() => {
           resizeAndDrawWheel();
           renderPlayers();
-          updateFullscreenPrompt();
         });
       } else {
         resizeAndDrawWheel();
         renderPlayers();
-        updateFullscreenPrompt();
       }
     });
   </script>
